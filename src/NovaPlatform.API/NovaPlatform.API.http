@@ -1,0 +1,6 @@
+@NovaPlatform.API_HostAddress = http://localhost:5200
+
+GET {{NovaPlatform.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
