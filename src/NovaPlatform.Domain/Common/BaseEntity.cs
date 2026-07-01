@@ -7,13 +7,6 @@ public abstract class BaseEntity
     public DateTime? UpdatedAt { get; protected set; }
     public bool IsDeleted { get; protected set; }
 
-    public void MarkAsDeleted()
-    {
-        IsDeleted = true;
-    }
-
-    public void SetUpdated()
-    {
-        UpdatedAt = DateTime.UtcNow;
-    }
+    public void MarkAsDeleted() => IsDeleted = true;
+    public void SetUpdated() => UpdatedAt = DateTime.UtcNow;
 }

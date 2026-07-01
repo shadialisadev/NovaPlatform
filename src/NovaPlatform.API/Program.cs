@@ -2,6 +2,9 @@
 using StackExchange.Redis;
 using Minio;
 using Npgsql;
+using Microsoft.EntityFrameworkCore;
+using NovaPlatform.Infrastructure.Data;
+using NovaPlatform.Infrastructure.Data.Seed;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -14,7 +17,17 @@ builder.Host.UseSerilog();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddDbContext<NovaDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<NovaDbContext>();
+    await db.Database.MigrateAsync();
+    await NovaSeedData.Initialize(db);
+}
 
 if (app.Environment.IsDevelopment())
 {

@@ -10,12 +10,16 @@ public class Company : BaseEntity
     public string? Phone { get; private set; }
     public Guid TenantId { get; private set; }
 
-    public Tenant Tenant { get; private set; }
+    public Tenant? Tenant { get; private set; }
 
-    public Company(string name, Guid tenantId)
+    public Company(string name, Guid tenantId) : this(name, tenantId, null, null) { }
+
+    public Company(string name, Guid tenantId, string? address, string? phone)
     {
         Name = name ?? throw new ArgumentNullException(nameof(name));
         TenantId = tenantId;
+        Address = address;
+        Phone = phone;
     }
 
     public void UpdateDetails(string? address, string? phone)
