@@ -1,7 +1,4 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="docker-compose.yml" />
-  </Folder>
   <Folder Name="/src/">
     <Project Path="src/NovaPlatform.API/NovaPlatform.API.csproj" />
     <Project Path="src/NovaPlatform.Application/NovaPlatform.Application.csproj" />

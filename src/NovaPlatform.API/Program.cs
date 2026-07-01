@@ -3,7 +3,6 @@ using StackExchange.Redis;
 using Minio;
 using Npgsql;
 
-// Serilog setup
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
     .WriteTo.Console()
@@ -12,7 +11,6 @@ Log.Logger = new LoggerConfiguration()
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog();
 
-// Optional Swagger for development (install Swashbuckle.AspNetCore if needed)
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -24,12 +22,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// Health Check
 app.MapGet("/health", async () =>
 {
     var checks = new Dictionary<string, string>();
 
-    // PostgreSQL
     try
     {
         await using var conn = new NpgsqlConnection(
@@ -39,7 +35,6 @@ app.MapGet("/health", async () =>
     }
     catch (Exception ex) { checks["postgres"] = ex.Message; }
 
-    // Redis
     try
     {
         var redis = await ConnectionMultiplexer.ConnectAsync("localhost:6379");
@@ -48,7 +43,6 @@ app.MapGet("/health", async () =>
     }
     catch (Exception ex) { checks["redis"] = ex.Message; }
 
-    // MinIO
     try
     {
         var minio = new MinioClient()
