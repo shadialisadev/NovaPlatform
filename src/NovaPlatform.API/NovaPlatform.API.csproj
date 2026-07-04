@@ -7,21 +7,40 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.9" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.9" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.19.1" />
     <PackageReference Include="Minio" Version="7.0.0" />
     <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
+    <PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
     <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
     <PackageReference Include="StackExchange.Redis" Version="3.0.11" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.19.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\NovaPlatform.Infrastructure\NovaPlatform.Infrastructure.csproj" />
+    
     <ProjectReference Include="..\NovaPlatform.Application\NovaPlatform.Application.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Identity\NovaPlatform.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Projects\NovaPlatform.Modules.Projects.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Subcontractors\NovaPlatform.Modules.Subcontractors.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Contracts\NovaPlatform.Modules.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.WorkOrders\NovaPlatform.Modules.WorkOrders.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Finance\NovaPlatform.Modules.Finance.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.CRM\NovaPlatform.Modules.CRM.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Procurement\NovaPlatform.Modules.Procurement.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.HR\NovaPlatform.Modules.HR.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Inventory\NovaPlatform.Modules.Inventory.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Equipment\NovaPlatform.Modules.Equipment.csproj" />
+    <ProjectReference Include="..\Modules\NovaPlatform.Modules.Notifications\NovaPlatform.Modules.Notifications.csproj" />
   </ItemGroup>
 
 </Project>

@@ -3,7 +3,6 @@
     <Project Path="src/NovaPlatform.API/NovaPlatform.API.csproj" />
     <Project Path="src/NovaPlatform.Application/NovaPlatform.Application.csproj" />
     <Project Path="src/NovaPlatform.Domain/NovaPlatform.Domain.csproj" />
-    <Project Path="src/NovaPlatform.Infrastructure/NovaPlatform.Infrastructure.csproj" />
     <Project Path="src/NovaPlatform.Shared/NovaPlatform.Shared.csproj" />
   </Folder>
 </Solution>

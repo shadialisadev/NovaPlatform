@@ -1,0 +1,110 @@
+﻿version: "3.8"
+services:
+  api:
+    build: .
+    container_name: nova-api
+    ports:
+      - "5000:80"
+    depends_on:
+      - postgres
+      - redis
+      - minio
+      rabbitmq:
+    image: rabbitmq:3-management
+    container_name: nova-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - nova-net
+
+networks:
+      - nova-net
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=novadb;Username=nova;Password=nova123
+      - ConnectionStrings__Redis=redis:6379
+      - Jwt__Key=NovaPlatform-ProdKey-2026-ChangeMe-32chars!!
+      - Jwt__Issuer=NovaPlatform
+      - Jwt__Audience=NovaPlatform-Clients
+
+  postgres:
+    image: postgres:16
+    container_name: nova-postgres
+    environment:
+      POSTGRES_USER: nova
+      POSTGRES_PASSWORD: nova123
+      POSTGRES_DB: novadb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      rabbitmq:
+    image: rabbitmq:3-management
+    container_name: nova-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - nova-net
+
+networks:
+      - nova-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: nova-redis
+    ports:
+      - "6379:6379"
+      rabbitmq:
+    image: rabbitmq:3-management
+    container_name: nova-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - nova-net
+
+networks:
+      - nova-net
+
+  minio:
+    image: minio/minio:latest
+    container_name: nova-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+      rabbitmq:
+    image: rabbitmq:3-management
+    container_name: nova-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - nova-net
+
+networks:
+      - nova-net
+
+volumes:
+  pgdata:
+  miniodata:
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: nova-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - nova-net
+
+networks:
+  nova-net:
+    driver: bridge
+
